@@ -1,0 +1,71 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.13.9
+Run started:2026-11-24 03:57:27.256741+00:00
+
+Test results:
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'EagleVote#2026'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: apps\accounts\management\commands\seed_demo.py:21:16
+20	
+21	DEMO_PASSWORD = "EagleVote#2026"
+22	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'Incorrect password.'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: apps\accounts\serializers.py:56:47
+55	        if not user.check_password(attrs["current_password"]):
+56	            raise serializers.ValidationError({"current_password": "Incorrect password."})
+57	        password_validation.validate_password(attrs["new_password"], user)
+
+--------------------------------------------------
+>> Issue: [B106:hardcoded_password_funcarg] Possible hardcoded password: ''
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b106_hardcoded_password_funcarg.html
+   Location: apps\elections\services.py:67:4
+66	        user=user, election=election, kind=Notification.Kind.INVITE, expired=False
+67	    ).update(expired=True, secret_ciphertext="")
+68	
+69	    Notification.objects.create(
+70	        user=user, election=election, kind=Notification.Kind.INVITE,
+
+--------------------------------------------------
+>> Issue: [B106:hardcoded_password_funcarg] Possible hardcoded password: ''
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b106_hardcoded_password_funcarg.html
+   Location: apps\elections\services.py:92:4
+91	        kind=Notification.Kind.INVITE, expired=False,
+92	    ).update(expired=True, secret_ciphertext="")
+93	
+94	
+95	# ---------------------------------------------------------------------------
+96	# Credential check + casting
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 2204
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 4
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 4
+		High: 0
+Files skipped (0):

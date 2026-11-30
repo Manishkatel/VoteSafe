@@ -1,0 +1,12 @@
+# signed in as sam.patel@usm.edu (student) -> 200
+GET  /api/admin/users/            -> 403 {"detail":"You do not have permission to perform this action."
+GET  /api/admin/audit/            -> 403 {"detail":"You do not have permission to perform this action."
+GET  /api/club/elections/         -> 403 {"detail":"You do not have permission to perform this action."
+POST /api/admin/users/ (make admin) -> 403 {"detail":"You do not have permission to
+
+# signed in as robotics@usm.edu (club) - try the CS Club's election id 1
+GET  /api/club/elections/1/             -> 404 {"detail":"No Election matches
+GET  /api/club/elections/1/invites/     -> 404 {"detail":"No Election matches
+GET  /api/elections/1/results/          -> 404 {"detail":"Not found."}
+POST /api/club/elections/1/close/          -> 404 {"detail":"No Election matches
+POST (same, without CSRF token)            -> 403 {"detail":"CSRF Failed: CSRF token missi
